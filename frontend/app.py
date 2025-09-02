@@ -975,7 +975,7 @@ def audio_transcribe(audio_model,audio_path,audio_device,audio_compute_type):
 
 
 
-async def image_generate(image_model,image_prompt,image_device,image_compute_type):
+def image_generate(image_model,image_prompt,image_device,image_compute_type):
     print(f'[image_generate] starting ...')
     logging.info(f'[image_generate] starting ...')
     global CONTAINER_RUNNING 
@@ -987,12 +987,12 @@ async def image_generate(image_model,image_prompt,image_device,image_compute_typ
 
             print(f'[image_generate] IMAGE IS NOT RUNNING ... STOPPING ALL ...')
             logging.info(f'[image_generate] IMAGE IS NOT RUNNING ... STOPPING ALL ...')
-            backend_stopall_response = await requests.post(BACKEND_URL, json={
+            backend_stopall_response = requests.post(BACKEND_URL, json={
                 "method":"stopall"
             }, timeout=60)
             print(f'[image_generate] backend_stopall_response: {backend_stopall_response} ...')
             logging.info(f'[image_generate] backend_stopall_response: {backend_stopall_response} ...')
-            res_json = response.json()
+            res_json = backend_stopall_response.json()
             if res_json["result_status"] == 200:
                 print(f'[image_generate] res_json["result_status"] == 200')
                 logging.info(f'[image_generate] res_json["result_status"] == 200')
